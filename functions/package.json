@@ -13,7 +13,7 @@
     "gcp-build": "npm i husky --save-dev && npm run build"
   },
   "engines": {
-    "node": "18"
+    "node": "22"
   },
   "main": "lib/index.js",
   "dependencies": {
