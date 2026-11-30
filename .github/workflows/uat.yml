@@ -21,7 +21,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          cd /home/runner/work/calling_incentives_api/calling_incentives_api/functions
+          cd ${{ github.workspace }}/functions
           npm install
 
       - name: Install Node.js and npm
@@ -30,14 +30,16 @@ jobs:
           node-version: "22" # Adjust the Node.js version as needed
 
       - name: Authenticate with Google Cloud Platform
-        uses: GoogleCloudPlatform/github-actions/setup-gcloud@v0.2.1
+        uses: google-github-actions/auth@v2
         with:
-          project_id: prime-hour-451903-s1
-          service_account_key: ${{ secrets.GCP_SECRET_KEY_UAT }}
+          credentials_json: ${{ secrets.GCP_SECRET_KEY_UAT }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
 
       - name: Deploy to Cloud calling-incentives api
         run: |
-          cd /home/runner/work/calling_incentives_api/calling_incentives_api/functions
+          cd ${{ github.workspace }}/functions
           FUNCTION_NAME="http-calling-incentive-${ENVIRONMENT}"
           gcloud functions deploy "${FUNCTION_NAME}" \
             --gen2 \

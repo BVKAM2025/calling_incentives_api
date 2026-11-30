@@ -21,7 +21,7 @@ jobs:
 
       # - name: Install dependencies
       #   run: |
-      #     cd /home/runner/work/calling_incentives_api/calling_incentives_api/functions
+      #     cd ${{ github.workspace }}/functions
       #     npm install
 
       # - name: Install Node.js and npm
@@ -37,7 +37,7 @@ jobs:
 
       # - name: Deploy to Cloud calling-incentives api
       #   run: |
-      #     cd /home/runner/work/calling_incentives_api/calling_incentives_api/functions
+      #     cd ${{ github.workspace }}/functions
       #     FUNCTION_NAME="http-calling-incentive-${ENVIRONMENT}"
       #     gcloud functions deploy "${FUNCTION_NAME}" \
       #       --gen2 \
