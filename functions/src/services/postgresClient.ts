@@ -37,7 +37,7 @@ const getTenantCredentials = async (): Promise<TenantCredentials> => {
 };
 
 const initializePool = (credentials: TenantCredentials) => {
-  return new Pool(credentials);
+  return new Pool({...credentials, max: 3, idleTimeoutMillis: 10000, connectionTimeoutMillis: 10000});
 };
 
 const getCredentials = async (): Promise<TenantCredentials | null> => {
